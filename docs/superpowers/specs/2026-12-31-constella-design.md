@@ -1,6 +1,6 @@
 # Constella: Design
 
-Status: draft, awaiting approval
+Status: approved by the owner on 2026-12-31
 
 Items marked **(call)** were decided by the Orchestrator, not the project owner, and are open to correction.
 
