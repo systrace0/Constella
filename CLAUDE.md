@@ -44,4 +44,6 @@ These exist once the M0 skeleton is merged: `npm run typecheck`, `npm test`, `np
 3. `tester` runs every check and reports.
 4. `reviewer` reviews the diff against the spec.
 5. Findings go back to `implementer`. After two failed rounds, the orchestrator stops and asks the owner.
-6. The orchestrator opens the pull request. The owner reads and merges it.
+6. The orchestrator opens the pull request.
+7. `tutor` explains it and asks the owner three questions.
+8. The owner merges it once they can explain it.
