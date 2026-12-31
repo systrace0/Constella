@@ -46,4 +46,4 @@ These exist once the M0 skeleton is merged: `npm run typecheck`, `npm test`, `np
 5. Findings go back to `implementer`. After two failed rounds, the orchestrator stops and asks the owner.
 6. The orchestrator opens the pull request.
 7. `tutor` explains it briefly, without questions.
-8. The owner reads it and merges it.
+8. The owner merges it once they can explain it.
