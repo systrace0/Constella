@@ -30,6 +30,25 @@ describe("createConstellation", () => {
     assertAngles(createConstellation(small), [[0, 0], [0, 180], [180, 90], [180, 270]]);
   });
 
+  test("3 planes x 4 satellites with phasing 2 matches the hand calculation", () => {
+    const orbits = createConstellation({
+      altitudeKm: 1000,
+      inclinationDeg: 70,
+      planes: 3,
+      satellitesPerPlane: 4,
+      phasing: 2,
+    });
+    assertAngles(orbits, [
+      [0, 0], [0, 90], [0, 180], [0, 270],
+      [120, 60], [120, 150], [120, 240], [120, 330],
+      [240, 120], [240, 210], [240, 300], [240, 390],
+    ]);
+    for (const orbit of orbits) {
+      assertClose(orbit.radiusKm, 7378.137);
+      assertClose(degrees(orbit.inclinationRad), 70);
+    }
+  });
+
   test("phasing 0 lines the planes up", () => {
     assertAngles(createConstellation({ ...small, phasing: 0 }), [[0, 0], [0, 180], [180, 0], [180, 180]]);
   });
@@ -82,7 +101,9 @@ describe("createConstellation", () => {
       assert.throws(
         () => createConstellation({ ...small, [field]: value }),
         (error: unknown) =>
-          error instanceof RangeError && error.message.includes(field) && error.message.includes(String(value)),
+          error instanceof RangeError &&
+          error.message.startsWith(`${field} must`) &&
+          error.message.endsWith(`got ${value}`),
       );
     });
   }
