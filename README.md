@@ -47,7 +47,7 @@ Details and acceptance criteria are in [docs/milestones.md](docs/milestones.md).
 
 ## How it is built
 
-The owner directs AI agents and writes the core orbit functions (orbital period, satellite position, coverage radius) themselves. See the [design](docs/superpowers/specs/2026-12-31-constella-design.md), the [task specs](docs/tasks/), and the [agent definitions](.claude/agents/).
+AI agents write the code. The owner sets the direction, evaluates the results, and decides what gets merged. See the [design](docs/superpowers/specs/2026-12-31-constella-design.md), the [task specs](docs/tasks/), and the [agent definitions](.claude/agents/).
 
 ## License
 

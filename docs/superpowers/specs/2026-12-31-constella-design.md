@@ -27,7 +27,7 @@ All three favor small, readable, verifiable steps over feature count.
 - Pick a place and find the fewest satellites, among the designs searched, that keep it covered all day.
 - Remove satellites or whole planes and see where gaps open.
 - A public demo that anyone can open from a link.
-- Hand-written orbit math in small, explained functions, tested against known values.
+- Our own orbit math, not a library, in small, explained functions, tested against known values.
 - Every milestone ends with something to open and play with.
 
 ## Non-goals (for now)
@@ -197,7 +197,7 @@ M4 is the finish line. Anything after it is optional.
 
 - The Orchestrator writes task specs in `docs/tasks/`. Each states the goal, files, function signatures, test values, and what is out of scope.
 - The Implementer agent does one task per branch and pull request, tests first, and does not widen the scope.
-- **The owner writes three core functions:** orbital period, satellite position, and coverage radius. The Orchestrator explains and reviews; the Implementer does not write them. Task specs mark them clearly.
+- **Agents write all the code; the owner steers and evaluates.** Orbital period, satellite position, and coverage radius are the core functions. They are written to be read, and the Tutor explains the physics behind them. (Changed by the owner on 2026-12-31; the first version had the owner write these three.)
 - The owner merges only pull requests they can explain.
 - The README states openly that the owner directed AI agents, and links to the specs and pull requests. It leads with the pitch and the demo link.
 - Each pull request explains the idea behind the change in plain words, so the owner can learn from it.

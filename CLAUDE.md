@@ -9,7 +9,7 @@ The approved design is `docs/superpowers/specs/2026-12-31-constella-design.md`. 
 - **English only** in code, comments, docs, commits, and pull requests.
 - **Never commit to `main`.** One task, one branch, one pull request. Only the owner merges.
 - **Stay in scope.** Build what the task spec says. Report other ideas or problems instead of acting on them.
-- **Owner-written functions:** the owner writes orbital period, satellite position, and coverage radius. Agents may explain, test, and review them, but never write or rewrite their bodies.
+- **Agents write the code; the owner steers and evaluates.** Orbital period, satellite position, and coverage radius are the core functions: write them to be read and explained, with comments on the physics.
 - **Report honestly.** Say what failed, what was skipped, and what was not measured. Never weaken or delete a test to make it pass.
 
 ## Code

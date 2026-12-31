@@ -7,13 +7,6 @@
 
 Given a circular orbit and a time, compute where the satellite is, first in the inertial frame and then over the rotating Earth. Everything later in the project builds on this.
 
-## Who writes what
-
-| Function | Author |
-|---|---|
-| `orbitalPeriodSeconds`, `inertialPosition` | **The owner.** Agents write the signature, comment, and tests, never the body. |
-| `earthFixedPosition`, `latitudeRad`, `longitudeRad` | Implementer |
-
 ## Interfaces
 
 `packages/core/src/orbit/circular.ts`
@@ -28,8 +21,8 @@ export interface CircularOrbit {
   readonly phaseRad: number;       // angle along the orbit from that crossing, at t = 0
 }
 
-export function orbitalPeriodSeconds(radiusKm: number): number;                     // owner
-export function inertialPosition(orbit: CircularOrbit, timeSeconds: number): Vec3;  // owner, km
+export function orbitalPeriodSeconds(radiusKm: number): number;
+export function inertialPosition(orbit: CircularOrbit, timeSeconds: number): Vec3;  // km
 ```
 
 `packages/core/src/orbit/frames.ts`
@@ -44,10 +37,9 @@ All are exported from `packages/core/src/index.ts`. Constants come from `orbit/e
 
 ## Steps
 
-1. **Implementer:** write all tests below. Add the two owner functions with a comment on inputs, units, and output, and a body of only `throw new Error("Owner-written: not implemented yet")`.
-2. **Implementer:** write `frames.ts`. Tests that need no owner function pass; the rest fail with the message above. Commit, report, and stop.
-3. **Owner:** write the two bodies, with `tutor` coaching.
-4. **Tester and reviewer:** as usual. The pull request opens once everything passes.
+1. **Implementer:** write all tests below and watch them fail, then write the functions. Comments explain the physics.
+2. **Tester and reviewer:** as usual.
+3. **Tutor:** explains the orbital period and satellite position to the owner. The pull request opens once everything passes.
 
 ## Tests
 
@@ -59,14 +51,15 @@ In these, `r = EARTH_RADIUS_KM + 550`, `i = 53°` in radians, and RAAN and phase
 - At `t = 0`, position is `[r, 0, 0]`.
 - At a quarter period, position is `[0, r cos i, r sin i]`: about `[0, 4169.457, 5533.056]`.
 - With RAAN 90° at `t = 0`, position is `[0, r, 0]`.
+- With RAAN 90° and phase 90° at `t = 0`, position is `[-r cos i, 0, r sin i]`. This guards the half of the RAAN turn the previous case cannot see.
 - With phase 90° at `t = 0`, position equals the quarter-period position.
 - After one full period, position returns to the start.
 - Sampled every 10 s for one period, distance from the center stays `r`, latitude stays within ±53°, and the highest sample is within 0.01° of 53°.
 
 **`frames.test.ts`**
 - At `t = 0`, position is unchanged.
-- After a quarter turn of the Earth (`PI / 2 / EARTH_ROTATION_RAD_PER_S`), `[r, 0, 0]` becomes `[0, -r, 0]`.
-- Latitude is ±90° at the poles, including when rounding pushes `z / length` just past 1.
+- After a quarter turn of the Earth (`PI / 2 / EARTH_ROTATION_RAD_PER_S`), `[r, 0, 0]` becomes `[0, -r, 0]`, and `[0, r, 0]` becomes `[r, 0, 0]`.
+- Latitude is ±90° at the poles, and accurate near them: `[r * 1e-8, 0, r]` gives `PI / 2 - 1e-8` to within 1e-9.
 - Longitude of `[0, 1, 0]` is +90°, and of `[0, -1, 0]` is −90°.
 - After one period, the ground track of the default orbit has shifted from longitude 0 to −23.978° ± 0.01.
 
@@ -74,7 +67,7 @@ In these, `r = EARTH_RADIUS_KM + 550`, `i = 53°` in radians, and RAAN and phase
 
 - All tests, `npm run typecheck`, and `npm run build` pass.
 - No clock, DOM, or new dependency.
-- The owner can explain both of their functions.
+- `orbitalPeriodSeconds` and `inertialPosition` can be followed by a beginner with the comments alone.
 
 ## Out of scope
 
