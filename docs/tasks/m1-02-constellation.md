@@ -38,11 +38,12 @@ All are exported from `packages/core/src/index.ts`.
 `walker.test.ts`, angles to within 1e-9 degrees unless stated:
 
 - **Worked by hand:** 2 planes x 2 satellites, phasing 1, gives (RAAN, phase) in degrees: (0, 0), (0, 180), (180, 90), (180, 270).
+- **Larger phasing, worked by hand:** 3 planes x 4 satellites, phasing 2, 1,000 km, 70°. Every radius is 7378.137 km and every inclination 70°. Phases in degrees: RAAN 0 has 0, 90, 180, 270; RAAN 120 has 60, 150, 240, 330; RAAN 240 has 120, 210, 300, 390.
 - **Phasing 0:** the same design gives phases 0, 180, 0, 180.
 - **Default design:** 1,584 orbits, all with radius 6928.137 km (within 1e-9) and inclination 53°.
 - **Default spacing:** neighboring planes are 5° apart, neighbors in a plane are 16.363636° apart (within 1e-6), and the first satellites of neighboring planes differ in phase by 0.227273° (within 1e-6).
 - **No overlaps:** at `t = 0`, all 1,584 positions are different.
-- **Invalid designs:** each case below throws a `RangeError` naming its field: altitude 0, -1, `NaN`, and `Infinity`; inclination `NaN`; planes 0 and 1.5; satellites per plane 0 and 2.5; phasing -1, 0.5, and equal to `planes`.
+- **Invalid designs:** each case below throws a `RangeError` whose message starts with `<field> must` and ends with `got <value>`: altitude 0, -1, `NaN`, and `Infinity`; inclination `NaN`; planes 0 and 1.5; satellites per plane 0 and 2.5; phasing -1, 0.5, and equal to `planes`.
 
 ## Acceptance criteria
 
