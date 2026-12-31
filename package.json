@@ -1,0 +1,13 @@
+{
+  "name": "constella",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=26" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "typecheck": "tsc -p packages/core && tsc -p packages/core/tsconfig.test.json",
+    "test": "node --test \"packages/*/src/**/*.test.ts\""
+  },
+  "devDependencies": { "@types/node": "26.6.12", "typescript": "7.1.2" }
+}
