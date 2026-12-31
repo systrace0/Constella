@@ -56,7 +56,7 @@ The project has failed, even if it runs, when:
 
 A was chosen because the goal is to understand constellations, not to display map data.
 
-The owner mentioned a separate `packages/sim`. Simulation code lives in `packages/core` instead, since the no-browser rule already gives the required separation. The owner accepted this with the approach.
+The owner mentioned a separate `packages/sim`. Simulation code lives in `packages/core` instead, since the no-browser rule already gives the required separation. **(call)**
 
 ## Structure
 
@@ -102,7 +102,7 @@ design --> satellites --> positions at time t --> coverage at time t
 - **Default design:** 550 km, 53°, 72 planes × 22 satellites (1,584 total), 25° minimum elevation. `F = 1` **(call)**; it is not claimed to match Starlink's real phasing.
 - **Covered:** a point is covered when at least one satellite is at or above the minimum elevation angle. On a sphere this is a circle around the point beneath the satellite, with angular radius `acos(R cos(e) / (R + h)) - e`.
 - **Grid (call):** 2° × 2° latitude/longitude cells (90 × 180), judged at the cell center. Global percentages are weighted by cell area.
-- **Full day (call):** 1,440 samples, one per minute from `t = 0`, covering 24 hours. A satellite crosses its own coverage circle in at most about 4.5 minutes, so one-minute steps catch all but grazing passes.
+- **Full day (call):** 1,440 samples, one per minute from `t = 0`, covering 24 hours. For the default design, a satellite takes up to about 4.5 minutes to cross a point's view, so one-minute steps catch all but grazing passes. For low orbits with a high minimum elevation, passes shrink to about 1.5 minutes and more short ones are missed. Results there are approximate, and the UI says so when the longest possible pass is under 3 minutes.
 - **Longest gap:** the longest run of consecutive uncovered samples, in minutes. Runs are cut off at the start and end of the day. A cell with no covered samples is reported as "never covered".
 
 ### Performance
@@ -134,7 +134,7 @@ The default constellation orbits a rotating, textured Earth. The user can orbit 
 
 Controls change the design, and the globe shades the area covered at the current moment.
 
-Control ranges **(call)**: altitude 300–2,000 km, inclination 0–100°, planes 1–72, satellites per plane 1–60, phasing 0 to planes − 1, minimum elevation 5–60°.
+Control ranges **(call)**: altitude 300–2,000 km, inclination 0–100°, planes 1–72, satellites per plane 1–60, phasing 0 to planes − 1, minimum elevation 5–40°. The 40° cap keeps the longest possible pass above one analysis step at every altitude.
 
 - At 550 km and 25°, the coverage radius is 8.45° ± 0.01°, about 940 km.
 - A satellite directly over a point covers it; a point just outside the circle is not covered. Tests include circles that cross the poles and the 180° meridian.
