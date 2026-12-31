@@ -27,7 +27,7 @@ All three favor small, readable, verifiable steps over feature count.
 - Pick a place and find the fewest satellites, among the designs searched, that keep it covered all day.
 - Remove satellites or whole planes and see where gaps open.
 - A public demo that anyone can open from a link.
-- Hand-written orbit math in small, explained functions, tested against known values.
+- Our own orbit math, not a library, in small, explained functions, tested against known values.
 - Every milestone ends with something to open and play with.
 
 ## Non-goals (for now)
