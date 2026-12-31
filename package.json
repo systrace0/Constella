@@ -6,8 +6,10 @@
   "engines": { "node": ">=26" },
   "workspaces": ["packages/*"],
   "scripts": {
-    "typecheck": "tsc -p packages/core && tsc -p packages/core/tsconfig.test.json",
-    "test": "node --test \"packages/*/src/**/*.test.ts\""
+    "typecheck": "tsc -p packages/core && tsc -p packages/core/tsconfig.test.json && tsc -p packages/web",
+    "test": "node --test \"packages/*/src/**/*.test.ts\"",
+    "dev": "npm run dev -w @constella/web",
+    "build": "npm run build -w @constella/web"
   },
   "devDependencies": { "@types/node": "26.6.12", "typescript": "7.1.2" }
 }
