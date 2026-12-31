@@ -22,7 +22,7 @@ You are given the path of a diff file and a task spec. If either is missing, say
    - Coverage works across the poles and the 180° meridian.
    - Results agree with the reference values in `CLAUDE.md`.
 3. **Tests:** they would fail if the code were wrong. Flag expected values copied from the code's own output, loose tolerances, and weakened tests.
-4. **Boundaries:** `core` has no clock, DOM, or rendering code. `web` has no orbit or coverage math. Agents did not write owner-written functions.
+4. **Boundaries:** `core` has no clock, DOM, or rendering code. `web` has no orbit or coverage math.
 5. **Performance:** no large or repeated array building inside per-frame or per-sample loops (small position tuples are fine unless a measured target is missed), and no checking of every cell against every satellite where the design calls for nearby cells only.
 6. **Readability:** the owner could explain this code in an interview.
 

@@ -7,13 +7,6 @@
 
 Given a circular orbit and a time, compute where the satellite is, first in the inertial frame and then over the rotating Earth. Everything later in the project builds on this.
 
-## Who writes what
-
-| Function | Author |
-|---|---|
-| `orbitalPeriodSeconds`, `inertialPosition` | **The owner.** Agents write the signature, comment, and tests, never the body. |
-| `earthFixedPosition`, `latitudeRad`, `longitudeRad` | Implementer |
-
 ## Interfaces
 
 `packages/core/src/orbit/circular.ts`
@@ -28,8 +21,8 @@ export interface CircularOrbit {
   readonly phaseRad: number;       // angle along the orbit from that crossing, at t = 0
 }
 
-export function orbitalPeriodSeconds(radiusKm: number): number;                     // owner
-export function inertialPosition(orbit: CircularOrbit, timeSeconds: number): Vec3;  // owner, km
+export function orbitalPeriodSeconds(radiusKm: number): number;
+export function inertialPosition(orbit: CircularOrbit, timeSeconds: number): Vec3;  // km
 ```
 
 `packages/core/src/orbit/frames.ts`
@@ -44,10 +37,9 @@ All are exported from `packages/core/src/index.ts`. Constants come from `orbit/e
 
 ## Steps
 
-1. **Implementer:** write all tests below. Add the two owner functions with a comment on inputs, units, and output, and a body of only `throw new Error("Owner-written: not implemented yet")`.
-2. **Implementer:** write `frames.ts`. Tests that need no owner function pass; the rest fail with the message above. Commit, report, and stop.
-3. **Owner:** write the two bodies, with `tutor` coaching.
-4. **Tester and reviewer:** as usual. The pull request opens once everything passes.
+1. **Implementer:** write all tests below and watch them fail, then write the functions. Comments explain the physics.
+2. **Tester and reviewer:** as usual.
+3. **Tutor:** explains the orbital period and satellite position to the owner. The pull request opens once everything passes.
 
 ## Tests
 
@@ -74,7 +66,7 @@ In these, `r = EARTH_RADIUS_KM + 550`, `i = 53°` in radians, and RAAN and phase
 
 - All tests, `npm run typecheck`, and `npm run build` pass.
 - No clock, DOM, or new dependency.
-- The owner can explain both of their functions.
+- `orbitalPeriodSeconds` and `inertialPosition` can be followed by a beginner with the comments alone.
 
 ## Out of scope
 
