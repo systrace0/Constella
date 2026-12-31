@@ -42,6 +42,13 @@ describe("inertialPosition", () => {
     assertPosition(inertialPosition({ ...orbit, raanRad: Math.PI / 2 }, 0), [0, r, 0]);
   });
 
+  test("with RAAN and phase both 90 degrees turns the northern point onto -X", () => {
+    assertPosition(
+      inertialPosition({ ...orbit, raanRad: Math.PI / 2, phaseRad: Math.PI / 2 }, 0),
+      [-r * Math.cos(i), 0, r * Math.sin(i)],
+    );
+  });
+
   test("with phase 90 degrees starts at the quarter-period position", () => {
     assertPosition(
       inertialPosition({ ...orbit, phaseRad: Math.PI / 2 }, 0),

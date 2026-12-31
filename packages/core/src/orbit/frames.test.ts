@@ -30,14 +30,18 @@ test("after a quarter turn of the Earth, a point on X appears on -Y", () => {
   assertPosition(earthFixedPosition([r, 0, 0], quarterTurn), [0, -r, 0]);
 });
 
+test("after a quarter turn of the Earth, a point on Y appears on X", () => {
+  const quarterTurn = Math.PI / 2 / EARTH_ROTATION_RAD_PER_S;
+  assertPosition(earthFixedPosition([0, r, 0], quarterTurn), [r, 0, 0]);
+});
+
 test("latitude is +90 and -90 degrees at the poles", () => {
   assertClose(latitudeRad([0, 0, r]), Math.PI / 2);
   assertClose(latitudeRad([0, 0, -r]), -Math.PI / 2);
 });
 
-test("latitude stays a number when rounding is at its limit near a pole", () => {
-  assertClose(latitudeRad([1e-9, 1e-9, r]), Math.PI / 2);
-  assertClose(latitudeRad([1e-9, 1e-9, -r]), -Math.PI / 2);
+test("latitude is accurate near the pole", () => {
+  assertClose(latitudeRad([r * 1e-8, 0, r]), Math.PI / 2 - 1e-8, 1e-9);
 });
 
 test("longitude is positive to the east", () => {
